@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+  <title>Mentális Egészség — Chat</title>
+</head>
+<body>
+  <header>
+    <div class="logo">MENTÁLIS EGÉSZSÉG</div>
+    <nav>
+      <a href="/auth/google" id="auth-link" style="color:var(--accent);text-decoration:none;padding:6px 10px;border:1px solid rgba(255,255,255,0.03);border-radius:10px">Bejelentkezés Google</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Üdvözöllek — Légy biztonságban</h1>
+      <p>Ez egy egyszerű, biztonságos chat, ahol a bot empatikus támogatást nyújt. A chat jobb alsó sarokban található.</p>
+      <p class="hint">Fontos: ez nem helyettesíti a szakembert. Krízis esetén hívd a 112-es segélyhívót.</p>
+    </section>
+  </main>
+
+  <button id="chat-toggle" aria-label="Chat megnyitása">👩‍⚕️</button>
+
+  <div id="chat-widget" role="dialog" aria-hidden="true" aria-label="Mentális egészség chat">
+    <div id="chat-header">
+      <div class="title"><span class="dot" aria-hidden></span><strong>Pszichológus</strong></div>
+      <div>
+        <button id="close-btn" aria-label="Bezárás">×</button>
+      </div>
+    </div>
+    <div id="chat-messages" aria-live="polite"></div>
+    <div id="chat-input">
+      <textarea id="input" placeholder="Írj ide..." aria-label="Üzenet beviteli mező"></textarea>
+      <button id="send" title="Küldés">➤</button>
+    </div>
+  </div>
+
+  <script src="script.js">
+
+  </script>
+</body>
+</html>
