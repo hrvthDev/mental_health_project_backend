@@ -1,45 +1,128 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hu">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <link rel="stylesheet" href="style.css">
-  <title>Mentális Egészség — Chat</title>
-</head>
-<body>
-  <header>
-    <div class="logo">MENTÁLIS EGÉSZSÉG</div>
-    <nav>
-      <a href="/auth/google" id="auth-link" style="color:var(--accent);text-decoration:none;padding:6px 10px;border:1px solid rgba(255,255,255,0.03);border-radius:10px">Bejelentkezés Google</a>
-    </nav>
-  </header>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://kit.fontawesome.com/1b61365807.js" crossorigin="anonymous"></script>
+        <link rel="stylesheet" href="styles.css">
+        <title>Mentális egészség</title>
+    </head>
+    <body>
+        <header>
+            <div class="logo">Mentális Egészség</div>
+            <nav class="menu">
+                <a class="active" href="#">Kezdőlap</a>
+                <a href="./about.html">Rólunk</a>
+                <a href="./help.html">Segítség</a>
+                <a href="/auth/google" class="google-btn">Bejelentkezés</a>
+            </nav>
+            <button id="hamburger-btn">&#9776;</button>
+        </header>
 
-  <main>
-    <section class="hero">
-      <h1>Üdvözöllek — Légy biztonságban</h1>
-      <p>Ez egy egyszerű, biztonságos chat, ahol a bot empatikus támogatást nyújt. A chat jobb alsó sarokban található.</p>
-      <p class="hint">Fontos: ez nem helyettesíti a szakembert. Krízis esetén hívd a 112-es segélyhívót.</p>
-    </section>
-  </main>
+        <div id="side-menu">
+            <a class="active" href="./index.html">Kezdőlap</a>
+            <a href="./about.html">Rólunk</a>
+            <a href="./help.html">Segítség</a>
+            <a href="/auth/google" class="google-btn">Bejelentkezés</a>
+        </div>
 
-  <button id="chat-toggle" aria-label="Chat megnyitása">👩‍⚕️</button>
+        <section class="hero">
+            <video autoplay muted loop playsinline>
+                <source src="./video-1.mp4" type="video/mp4">
+            </video>
+            <div class="hero-content">
+                <h1>Törődj az elméd egészségével</h1>
+                <p>A mentális egészség az élet minden területét befolyásolja. Fedezd fel, hogyan vigyázhatsz önmagadra.</p>
+                <div class="buttons">
+                    <a href="#importance" class="btn">Tudd meg, miért fontos</a>
+                    <a href="#selfcare" class="btn">Tippek a jólléthez</a>
+                </div>
+            </div>
+        </section>
 
-  <div id="chat-widget" role="dialog" aria-hidden="true" aria-label="Mentális egészség chat">
-    <div id="chat-header">
-      <div class="title"><span class="dot" aria-hidden></span><strong>Pszichológus</strong></div>
-      <div>
-        <button id="close-btn" aria-label="Bezárás">×</button>
-      </div>
-    </div>
-    <div id="chat-messages" aria-live="polite"></div>
-    <div id="chat-input">
-      <textarea id="input" placeholder="Írj ide..." aria-label="Üzenet beviteli mező"></textarea>
-      <button id="send" title="Küldés">➤</button>
-    </div>
-  </div>
+        <main>
+            <section class="intro">
+                <h2>Mi az a mentális egészség?</h2>
+                <div class="content-box">
+                    <img src="images/stock1.jpg" alt="Mentális egészség" class="section-img">
+                    <p>
+                        A mentális egészség nem csupán a mentális betegségek hiányát jelenti. 
+                        Ez az a belső egyensúly, amely segít eligazodni a mindennapokban, 
+                        megérteni az érzéseinket, és fenntartani kapcsolatainkat. 
+                        Egy kiegyensúlyozott elme támogatja a jó döntéshozatalt, 
+                        az önbizalmat és a boldogság megélését is.
+                    </p>
+                    <blockquote>„Az egészség nem csupán a test, hanem a lélek és az elme harmóniája.”</blockquote>
+                </div>
+            </section>
 
-  <script src="script.js">
+            <section class="importance" id="importance">
+                <h2>Miért fontos a mentális egészség?</h2>
+                <div class="content-box">
+                    <img src="images/stock2.png" alt="Támogatás" class="section-img">
+                    <p>
+                        A jó mentális állapot hozzájárul a munkavégzés hatékonyságához, 
+                        a kapcsolatok minőségéhez és a fizikai egészséghez is. 
+                        Ha nem fordítunk figyelmet a lelki jóllétünkre, az stresszhez, 
+                        kiégéshez vagy szorongáshoz vezethet. 
+                        <br><br>
+                        A mentális egészség megőrzése olyan, mint egy izom edzése – 
+                        rendszeres figyelmet, szeretetet és időt igényel.
+                    </p>
+                    <ul class="sym">
+                        <li>Segít a stressz kezelésében</li>
+                        <li>Fejleszti az önismeretet</li>
+                        <li>Erősíti az emberi kapcsolatokat</li>
+                        <li>Hozzájárul a testi egészséghez</li>
+                    </ul>
+                </div>
+            </section>
 
-  </script>
-</body>
+            <section class="selfcare" id="selfcare">
+                <h2>Törődj magaddal</h2>
+                <div class="selfcare-grid">
+                    <div class="box">
+                        <i class="fa-solid fa-heart"></i>
+                        <h3>Adj időt magadnak</h3>
+                        <p>Néha egy rövid séta, egy csésze tea vagy pár perc csend is elég ahhoz, hogy visszatalálj önmagadhoz.</p>
+                    </div>
+                    <div class="box">
+                        <i class="fa-solid fa-user-group"></i>
+                        <h3>Beszélgess valakivel</h3>
+                        <p>Ne félj segítséget kérni. Egy őszinte beszélgetés gyakran már önmagában megkönnyebbülést hoz.</p>
+                    </div>
+                    <div class="box">
+                        <i class="fa-solid fa-bed"></i>
+                        <h3>Pihenj eleget</h3>
+                        <p>A megfelelő alvás javítja a koncentrációt, csökkenti a stresszt, és segít egyensúlyban maradni.</p>
+                    </div>
+                    <div class="box">
+                        <i class="fa-solid fa-seedling"></i>
+                        <h3>Fejlődj folyamatosan</h3>
+                        <p>Olvass, tanulj, fedezz fel új dolgokat. A fejlődés érzése növeli az önbizalmat és a boldogságot.</p>
+                    </div>
+                </div>
+                <blockquote>„Az önszeretet nem önzőség – ez a lelki egészség alapja.”</blockquote>
+            </section>
+        </main>
+
+        <footer>
+        <p>Készítők: Horváth Dávid, Szabó Zsombor</p>
+        </footer>
+
+        <!-- CHAT WIDGET -->
+        <div id="chat-widget">
+            <div id="chat-header">
+                <span>💬 Chatbot</span>
+                <button id="close-btn">×</button>
+            </div>
+            <div id="chat-messages"></div>
+            <div id="chat-input">
+                <textarea id="input" placeholder="Írj ide..."></textarea>
+                <i class="fa-solid fa-paper-plane" id="send"></i>
+            </div>
+        </div>
+        <button id="chat-toggle">💬</button>
+        <script src="script.js"></script>
+    </body>
 </html>

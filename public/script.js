@@ -6,94 +6,100 @@ const inputEl = document.getElementById("input");
 const sendBtn = document.getElementById("send");
 
 let conversation = [];
-let userName = "Vendég";
 
 function addMessage(role, content) {
-    const div = document.createElement("div");
-    div.className = "msg " + role;
-    div.textContent = content;
-    chatMessages.appendChild(div);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-}
-
-async function fetchUser() {
-    try {
-        const resp = await fetch("/api/user", { credentials: "include" });
-
-        if (!resp.ok){
-            throw new Error("Hiba történt a lekérdezés során!");
-        };
-
-        const data = await resp.json();
-
-        userName = data.name?.split(" ")[0] || "Felhasználó";
-
-        return data;
-    } catch (err) {
-        console.error("Szerveri hiba történt!", err);
-    }
+  const div = document.createElement("div");
+  div.className = "msg " + role;
+  div.textContent = content;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
 async function sendMessage() {
-    const text = inputEl.value.trim();
+  const text = inputEl.value.trim();
+  if (!text) return;
 
-    if (!text) {
-        alert("írj egy üzenetet!");
-        return;
-    }
+  conversation.push({ role: "user", content: text });
+  addMessage("user", text);
+  inputEl.value = "";
 
-    conversation.push({ role: "user", content: text });
-    addMessage("user", text);
-    inputEl.value = "";
+const resp = await fetch("/api/chat", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  credentials: "include",
+  body: JSON.stringify({ conversation }),
+});
+  const data = await resp.json();
 
-    try {
-        const resp = await fetch("/api/chat", {
-            method: "POST",
-            credentials: "include",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ conversation }),
-        });
-
-        if (!resp.ok) {
-            throw new Error("Szerver hiba történt!");
-        }
-
-        const data = await resp.json();
-        const reply = data.reply || "Sajnálom, nem kaptam választ.";
-        conversation.push({ role: "assistant", content: reply });
-        addMessage("assistant", reply);
-    } catch (err) {
-        console.error("Szerver hiba történt!", err);
-        alert("Hálózati hiba.");
-    }
+  const reply = data.reply || "Nincs válasz.";
+  conversation.push({ role: "assistant", content: reply });
+  addMessage("assistant", reply);
 }
 
 sendBtn.addEventListener("click", sendMessage);
 inputEl.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        sendMessage();
-    }
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
 });
 
 chatToggle.addEventListener("click", async () => {
-    chatWidget.classList.add("open");
-    chatWidget.setAttribute("aria-hidden", "false");
-    chatToggle.style.display = "none";
+const resp = await fetch("/api/chat", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  credentials: "include",
+  body: JSON.stringify({ conversation }),
+});
 
-    if (conversation.length === 0) {
-        const welcome = `Szia ${userName}! Miben segíthetek ma?`;
-        addMessage("assistant", welcome);
-        conversation.push({ role: "assistant", content: welcome });
-    }
+  if (!resp.ok) {
+    alert("Jelentkezz be a Google fiókoddal a chat használatához!");
+    return;
+  }
+  const data = await resp.json();
+  const userName = data.name.split(" ")[0];
+
+  chatWidget.style.display = "flex";
+  chatToggle.style.display = "none";
+
+  if (conversation.length === 0) {
+    const welcomeMsg = document.createElement("div");
+    welcomeMsg.classList.add("msg", "assistant");
+    welcomeMsg.textContent = `Szia ${userName}! Miben segíthetek?`;
+    chatMessages.appendChild(welcomeMsg);
+    conversation.push({ role: "assistant", content: welcomeMsg.textContent });
+  }
+});
+chatToggle.addEventListener("click", async () => {
+  const resp = await fetch("/api/user", { credentials: "include" });
+  if (!resp.ok) {
+    alert("Jelentkezz be a Google fiókoddal a chat használatához!");
+    return;
+  }
+  const data = await resp.json();
+  const userName = data.name.split(" ")[0];
+
+  chatWidget.style.display = "flex";
+  chatToggle.style.display = "none";
+
+  if (conversation.length === 0) {
+    const welcomeMsg = document.createElement("div");
+    welcomeMsg.classList.add("msg", "assistant");
+    welcomeMsg.textContent = `Szia ${userName}! Miben segíthetek?`;
+    chatMessages.appendChild(welcomeMsg);
+    conversation.push({ role: "assistant", content: welcomeMsg.textContent });
+  }
 });
 
 closeBtn.addEventListener("click", () => {
-    chatWidget.classList.remove("open");
-    chatWidget.setAttribute("aria-hidden", "true");
-    chatToggle.style.display = "";
+  chatWidget.style.display = "none";
+  chatToggle.style.display = "block";
 });
 
-chatToggle.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") chatToggle.click();
+
+const hamburgerBtn = document.getElementById('hamburger-btn');
+const sideMenu = document.getElementById('side-menu');
+
+hamburgerBtn.addEventListener('click', () => {
+    sideMenu.classList.toggle('open');
 });

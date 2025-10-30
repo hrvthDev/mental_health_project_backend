@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/1b61365807.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="styles.css">
+    <title>Kapcsolat – Mentális egészség</title>
+  </head>
+  <body>
+      <header>
+          <div class="logo">Mentális Egészség</div>
+          <nav class="menu">
+              <a href="./index.html">Kezdőlap</a>
+              <a href="./about.html">Rólunk</a>
+              <a class="active" href="./help.html">Segítség</a>
+              <a href="/auth/google" class="google-btn">Bejelentkezés</a>
+          </nav>
+          <button id="hamburger-btn">&#9776;</button>
+      </header>
+
+      <div id="side-menu">
+          <a href="./index.html">Kezdőlap</a>
+          <a href="./about.html">Rólunk</a>
+          <a class="active" href="./help.html">Segítség</a>
+          <a href="/auth/google" class="google-btn">Bejelentkezés</a>
+      </div>
+
+      <main>
+        <section class="content-box">
+          <h2>Bevezető</h2>
+          <p>Sokan érzik úgy, hogy egyedül kell megküzdeniük a nehézségekkel, pedig rengeteg helyen elérhető segítség. Az első lépés – kimondani, hogy „nem vagyok jól” – mindig a legnehezebb, de egyben a legbátrabb is.</p>
+        </section>
+
+        <section class="content-box">
+          <h2>Lelkisegély vonalak</h2>
+          <ul class="help">
+            <li><i class="fa-solid fa-phone"></i> 116-123 - Lelki Elsősegély Telefonszolgálat (éjjel-nappal, ingyenes)</li>
+            <li><i class="fa-solid fa-phone"></i> 116-111 - Kék Vonal (gyermekeknek és fiataloknak)</li>
+            <li><i class="fa-solid fa-phone"></i> 112 - Vészhelyzet esetén</li>
+          </ul>
+
+        </section>
+        <section class="content-box">
+          <h2>Pszichológusok és terápiás lehetőségek</h2>
+          <p>Pszichológusok és terápiás lehetőségek</p>
+          <ul>
+            <li><a href="https://pszichologuskereso.hu" target="_blank">pszichologuskereso.hu</a></li>
+            <li><a href="https://mentalhub.hu" target="_blank">metalhub.hu</a></li>        
+          </ul>
+        </section>
+      </main>
+
+      <footer>
+        <p>Készítők: Horváth Dávid, Szabó Zsombor</p>
+      </footer>
+
+      <!-- Chat Widget -->
+      <div id="chat-widget">
+        <div id="chat-header">
+          <span>💬 Mental Health Chat</span>
+          <button id="close-btn">×</button>
+        </div>
+        <div id="chat-messages"></div>
+        <div id="chat-input">
+          <textarea id="input" placeholder="Írj ide..."></textarea>
+          <i class="fa-solid fa-paper-plane" id="send"></i>
+        </div>
+      </div>
+      <button id="chat-toggle">💬</button>
+      <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/1b61365807.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="styles.css">
+    <title>Rólunk – Mentális egészség</title>
+  </head>
+  <body>
+      <header>
+          <div class="logo">Mentális Egészség</div>
+          <nav class="menu">
+              <a href="./index.html">Kezdőlap</a>
+              <a class="active" href="./about.html">Rólunk</a>
+              <a href="./help.html">Segítség</a>
+              <a href="/auth/google" class="google-btn">Bejelentkezés</a>
+          </nav>
+          <button id="hamburger-btn">&#9776;</button>
+      </header>
+
+      <div id="side-menu">
+          <a href="./index.html">Kezdőlap</a>
+          <a class="active" href="./about.html">Rólunk</a>
+          <a href="./help.html">Segítség</a>
+          <a href="/auth/google" class="google-btn">Bejelentkezés</a>
+      </div>
+
+      <main>
+        <section class="content-box">
+          <h2>Rólunk</h2>
+          <p>Mi hiszünk abban, hogy a mentális egészség éppoly fontos, mint a fizikai jólét. Célunk, hogy elérhetővé tegyük a megbízható információkat, önsegítő eszközöket és közösségi támogatást mindenki számára.</p>
+          <p>Kutatók, pszichológusok, diákok és hétköznapi emberek dolgoznak együtt azon, hogy a mentális jóllét ne legyen tabu, hanem a mindennapok természetes része.</p>
+        </section>
+
+        <section class="content-box">
+          <h2>Cél</h2>
+          <p>Célunk, hogy megmutassuk: mentális problémákkal küzdeni nem gyengeség, hanem bátorság. Az oldalunkon keresztül biztonságos teret szeretnénk nyújtani a tanulásra, a megosztásra és a gyógyulásra.</p>
+          <blockquote>"A lelki egészség nem a problémák hiánya, hanem a képesség, hogy megbirkózzunk velük."</blockquote>
+        </section>
+
+        <section class="selfcare">
+          <h2>Amiben segíteni tudunk</h2>
+          <div class="selfcare-grid">
+            <div class="box">
+              <i class="fa-solid fa-brain"></i>
+              <h3>Önismeret fejlesztés</h3>
+              <p>Tanuld meg jobban megérteni saját érzéseidet, határaidat és erősségeidet.</p>
+            </div>
+            <div class="box">
+              <i class="fa-solid fa-heart"></i>
+              <h3>Támogatás</h3>
+              <p>Közösségi események, beszélgetések és fórumok, ahol nem vagy egyedül.</p>
+            </div>
+            <div class="box">
+              <i class="fa-solid fa-book-open"></i>
+              <h3>Tudásmegosztás</h3>
+              <p>Blogcikkek, szakmai írások és interjúk a mentális egészség minden területéről.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Készítők: Horváth Dávid, Szabó Zsombor</p>
+      </footer>
+
+      <!-- Chat Widget -->
+      <div id="chat-widget">
+        <div id="chat-header">
+          <span>💬 Mental Health Chat</span>
+          <button id="close-btn">×</button>
+        </div>
+        <div id="chat-messages"></div>
+        <div id="chat-input">
+          <textarea id="input" placeholder="Írj ide..."></textarea>
+          <i class="fa-solid fa-paper-plane" id="send"></i>
+        </div>
+      </div>
+      <button id="chat-toggle">💬</button>
+
+      <script src="script.js"></script>
+  </body>
+</html>

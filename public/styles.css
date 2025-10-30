@@ -1,0 +1,576 @@
+:root {
+    --chat-primary: #222f5f;
+    --all-gray: #1a1a1a;
+    --input-bg: #2a2a2a;
+    --bg: #26272e;
+    --text: white;
+    --bg1: #1b1b1b;
+    --bg2: #0e0e0e;
+    --border: #333;
+    --footer: rgba(0,0,0,0.4);
+    --shadow: rgba(0,0,0,0.3);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+}
+
+body::before, body::after {
+    content: "";
+    position: absolute;
+    filter: blur(500px);
+    z-index: -1;
+    height: 400px;
+    width: 400px;
+}
+
+body::before {
+    background: var(--text);
+    left: 10%;
+    bottom: 10%;
+    top: auto;
+}
+
+body::after {
+    top: 20%;
+    bottom: auto;   
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 20px;
+    background-color: var(--all-gray);
+    color: var(--text);
+    flex-wrap: wrap;
+    gap: 10px;
+    position: relative;
+    border-bottom: var(--text) 1px solid;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.menu a {
+    color: var(--text);
+    text-decoration: none;
+    padding: 15px;
+    font-weight: bold;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.menu a:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0;
+    background: var(--text);
+    transition: width 0.3s;
+}
+
+.menu a:hover:before,
+.menu a.active:before {
+    width: 100%;
+}
+
+.google-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--text);
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.google-btn:hover {
+    background-color: var(--text);
+    color: black;
+}
+
+#hamburger-btn {
+    display: none;
+    font-size: 28px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    cursor: pointer;
+}
+
+#side-menu {
+    position: fixed;
+    top: 60px;
+    right: -250px;
+    width: 250px;
+    height: calc(100% - 60px);
+    background-color: var(--all-gray);
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+    transition: right 0.3s;
+    z-index: 1000;
+}
+
+#side-menu a {
+    padding: 15px 20px;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+}
+
+#side-menu.open {
+    right: 0;
+}
+
+.hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hero video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--text);
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 80px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.hero p {
+    font-size: 28px;
+    margin: 20px 0;
+}
+
+.hero .buttons {
+    margin-top: 30px;
+}
+
+.hero .btn {
+    display: inline-block;
+    padding: 15px 40px;
+    margin: 0 15px;
+    font-size: 20px;
+    color: var(--text);
+    border: 2px solid var(--text);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+}
+
+.hero .btn:hover {
+    background: var(--text);
+    color: black;
+}
+
+#chat-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--chat-primary);
+    color: var(--text);
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px var(--shadow);
+    transition: transform 0.2s, background 0.2s;
+}
+
+#chat-toggle:hover {
+    transform: scale(1.1);
+    background-color: #08103a;
+}
+
+#chat-widget {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 320px;
+    max-width: 90%;
+    height: 400px;
+    background: var(--all-gray);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    display: none;
+    flex-direction: column;
+    box-shadow: 0 6px 25px var(--shadow);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+#chat-header {
+    background: var(--chat-primary);
+    color: var(--text);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+#close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#chat-messages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: 14px;
+    background: #121212;
+}
+
+.msg {
+    margin: 6px 0;
+    padding: 10px 14px;
+    border-radius: 20px;
+    max-width: 75%;
+    display: inline-block;
+    clear: both;
+    word-wrap: break-word;
+    font-size: 14px;
+}
+
+.user {
+    background: var(--chat-primary);
+    color: var(--text);
+    float: right;
+    text-align: right;
+    border-bottom-right-radius: 6px;
+}
+
+.assistant {
+    background: #2a2a2a;
+    color: var(--text);
+    float: left;
+    text-align: left;
+    border-bottom-left-radius: 6px;
+    box-shadow: 0 1px 3px var(--shadow);
+}
+
+#chat-input {
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+    background-color: var(--input-bg);
+    border-radius: 20px;
+    gap: 6px;
+    border-top: 1px solid var(--border);
+}
+
+#chat-input textarea {
+    flex: 1;
+    resize: none;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 18px;
+    background-color: #1f1f1f;
+    font-size: 14px;
+    height: 36px;
+    outline: none;
+    color: var(--text);
+    box-shadow: inset 0 1px 3px var(--shadow);
+    transition: all 0.2s;
+}
+
+#chat-input textarea::placeholder {
+    color: var(--text);
+}
+
+#chat-input textarea:focus {
+    box-shadow: inset 0 1px 5px var(--shadow);
+}
+
+#chat-input i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: var(--chat-primary);
+    color: var(--text);
+    font-size: 16px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+#chat-input i:hover {
+    background-color: #08103a;
+    transform: scale(1.1);
+}
+
+@media (max-width: 992px) {
+    .hero h1 {
+        font-size: 60px;
+    }
+    .hero p {
+        font-size: 22px;
+    }
+    .hero .btn {
+        font-size: 18px;
+        padding: 12px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        position: relative;
+        height: 60px;
+        padding: 0 20px;
+    }
+
+    .logo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        margin: 0;
+    }
+
+    #hamburger-btn {
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: 0;
+        transform: translateY(-50%);
+        padding: 0 15px;
+        font-size: 28px;
+        background: transparent;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        z-index: 1001;
+    }
+
+    .menu,
+    .google-btn {
+        display: none;
+    }
+    
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .hero .btn {
+        font-size: 16px;
+        padding: 10px 20px;
+        margin: 5px 0;
+    }
+
+    .top-row .image-item,
+    .bottom-row .image-item {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    #chat-widget {
+        width: 90%;
+        height: 350px;
+        right: 5%;
+        bottom: 80px;
+    }
+
+    #chat-toggle {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+}
+
+main {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 20px;
+    line-height: 1.7;
+}
+
+main h2 {
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--text);
+}
+
+.content-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 80px;
+    box-shadow: 0 0 20px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content-box p {
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+.content-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.content-box a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.content-box a:hover {
+    color: var(--all-gray);
+}
+
+.content-box ul li {
+    margin: 8px 0;
+    padding-left: 25px;
+    position: relative;
+}
+
+.content-box ul li::before {
+    color: var(--text);
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+.content-box .sym li::before {
+    content: "✔";
+}
+
+.content-box blockquote {
+    margin-top: 30px;
+    font-style: italic;
+    font-size: 18px;
+    color: #b3b3b3;
+    border-left: 3px solid var(--text);
+    padding-left: 15px;
+}
+
+.section-img {
+    float: right;
+    width: 300px;
+    height: auto;
+    margin-left: 30px;
+    border-radius: 14px;
+}
+
+@media (max-width: 768px) {
+    .section-img {
+        float: none;
+        display: block;
+        margin: 0 auto 20px;
+        width: 100%;
+    }
+}
+
+.selfcare {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.selfcare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.selfcare .box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.selfcare .box i {
+    font-size: 36px;
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+.selfcare .box h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.selfcare .box p {
+    font-size: 16px;
+    color: var(--text);
+}
+
+.selfcare blockquote {
+    margin-top: 50px;
+    font-style: italic;
+    color: var(--text);
+    font-size: 18px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text);
+    background: var(--footer);
+    bottom: 0;
+}
